@@ -209,8 +209,10 @@ footer { border-top:1px solid var(--hair); text-align:center; padding:32px 20px 
 .scorecard table { font-size:clamp(14px,1.15vw,17px); table-layout:fixed; }
 .scorecard th, .scorecard td { padding:10px 6px; text-align:center; vertical-align:middle; }
 .scorecard thead th { font-size:.86em; font-weight:700; color:var(--ink); line-height:1.15; vertical-align:bottom; border-bottom:1.5px solid var(--axis); }
-.scorecard thead td { width:22%; border-bottom:1.5px solid var(--axis); }
+.scorecard thead td { width:17%; border-bottom:1.5px solid var(--axis); }
+.scorecard thead tr.group td { border-bottom:0; }
 .scorecard tbody th { text-align:left; font-weight:600; color:var(--ink2); line-height:1.2; }
+.scorecard thead tr.group th { padding-top:6px; padding-bottom:4px; border-bottom:1.5px solid var(--axis); }
 .scorecard tr.group th { padding-top:22px; font-size:.72em; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); border-bottom-color:var(--axis); }
 .scorecard .num { font-weight:600; }
 .scorecard .fill b { display:block; font-weight:650; }
@@ -219,11 +221,11 @@ footer { border-top:1px solid var(--hair); text-align:center; padding:32px 20px 
 .scorecard .yes { background:color-mix(in srgb, var(--good) 16%, transparent); color:var(--good); }
 .scorecard .no { background:color-mix(in srgb, var(--bad) 10%, transparent); color:var(--bad); font-weight:600; }
 .scorecard .part { display:block; font-size:.8em; line-height:1.15; color:var(--warn); font-weight:650; }
-.scorecard tbody td:last-child, .scorecard thead th:last-child { background:var(--v-tint); }
-.scorecard thead th:last-child { color:var(--ride); border-radius:12px 12px 0 0; }
-.scorecard tbody tr:last-child td:last-child { border-radius:0 0 12px 12px; }
+.scorecard tr.v-row th, .scorecard tr.v-row td { background:var(--v-tint); }
+.scorecard tr.v-row th { color:var(--ride); border-radius:12px 0 0 12px; }
+.scorecard tr.v-row td:last-child { border-radius:0 12px 12px 0; }
 .scorecard tr.group th { background:none; }
-.scorecard tbody td:last-child .fill i, .scorecard td.fill:last-child i { background:linear-gradient(90deg, var(--ride) var(--value), color-mix(in srgb, var(--ride) 22%, var(--stage)) var(--value)); }
+.scorecard tr.v-row .fill i { background:linear-gradient(90deg, var(--ride) var(--value), color-mix(in srgb, var(--ride) 22%, var(--stage)) var(--value)); }
 @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) {
   .scorecard tbody tr { animation:row-in linear both; animation-timeline:view(); animation-range:entry 10% entry 90%; }
 } }
@@ -238,6 +240,7 @@ footer { border-top:1px solid var(--hair); text-align:center; padding:32px 20px 
   .scorecard .part { font-size:10.5px; }
 }
 @keyframes row-in { from { opacity:0; transform:translateY(12px); } }
+td.over { color: var(--bad); font-weight: 650; }
 </style>
 </head>
 <body>
@@ -361,21 +364,18 @@ footer { border-top:1px solid var(--hair); text-align:center; padding:32px 20px 
   <p>Every system we tried, side by side.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Box systems compared">
   <table>
-    <thead><tr><td></td><th scope="col">Cubes</th><th scope="col">2:3:4 box</th><th scope="col">100 mm grid</th><th scope="col">√2 grid</th><th scope="col">Euro crates</th><th scope="col">Tuned boxes</th><th scope="col" class="v-col">V‑sizes</th></tr></thead>
+    <thead>
+      <tr class="group"><td></td><th colspan="1" scope="colgroup">How well things fit</th><th colspan="4" scope="colgroup">Can a shop stock it?</th><th colspan="2" scope="colgroup">Do sizes add up?</th></tr>
+      <tr><td></td><th scope="col">Average fill</th><th scope="col">Sizes</th><th scope="col">Short list</th><th scope="col">Round numbers</th><th scope="col">Same for every maker</th><th scope="col">Two make one</th><th scope="col">Half keeps shape</th></tr>
+    </thead>
     <tbody>
-      <tr class="group"><th colspan="8" scope="colgroup">How well things fit</th></tr>
-      <tr><th scope="row">Average fill</th><td class="fill"><b>20%</b><i style="--value:20%"></i></td><td class="fill"><b>28%</b><i style="--value:28%"></i></td><td class="fill"><b>37%</b><i style="--value:37%"></i></td><td class="fill"><b>58%</b><i style="--value:58%"></i></td><td class="fill"><b>26%</b><i style="--value:26%"></i></td><td class="fill"><b>34%</b><i style="--value:34%"></i></td><td class="fill"><b>27%</b><i style="--value:27%"></i></td></tr>
-      <tr><th scope="row">Earbuds</th><td class="num">27%</td><td class="num">54%</td><td class="num">6.6%</td><td class="num">54%</td><td class="num">18%</td><td class="num">11%</td><td class="num">27%</td></tr>
-      <tr><th scope="row">Laptop</th><td class="num">1.8%</td><td class="num">7.1%</td><td class="num">9.2%</td><td class="num">57%</td><td class="num">4.6%</td><td class="num">41%</td><td class="num">3.5%</td></tr>
-      <tr class="group"><th colspan="8" scope="colgroup">Can a shop stock it?</th></tr>
-      <tr><th scope="row">Sizes</th><td class="num">11</td><td class="num">11</td><td class="num">1,573</td><td class="num">601</td><td class="num">10</td><td class="num">14</td><td class="num">11</td></tr>
-      <tr><th scope="row">Short list</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
-      <tr><th scope="row">Round numbers</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
-      <tr><th scope="row">Sold today</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="part">drawers, like Gridfinity</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
-      <tr><th scope="row">Same for every maker</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
-      <tr class="group"><th colspan="8" scope="colgroup">Do sizes add up?</th></tr>
-      <tr><th scope="row">Two make one</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
-      <tr><th scope="row">Half keeps shape</th><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="part">every 3rd cut</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
+      <tr><th scope="row">Cubes</th><td class="fill"><b>20%</b><i style="--value:20%"></i></td><td class="num">11</td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
+      <tr><th scope="row">2:3:4 box</th><td class="fill"><b>28%</b><i style="--value:28%"></i></td><td class="num">11</td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
+      <tr><th scope="row">100 mm grid</th><td class="fill"><b>37%</b><i style="--value:37%"></i></td><td class="num over">1,573</td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
+      <tr><th scope="row">√2 grid</th><td class="fill"><b>58%</b><i style="--value:58%"></i></td><td class="num over">601</td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
+      <tr><th scope="row">Euro crates</th><td class="fill"><b>26%</b><i style="--value:26%"></i></td><td class="num">10</td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="part">every 3rd cut</span></td></tr>
+      <tr><th scope="row">Tuned boxes</th><td class="fill"><b>34%</b><i style="--value:34%"></i></td><td class="num">14</td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="no" role="img" aria-label="No">✕</span></td></tr>
+      <tr class="v-row"><th scope="row">V‑sizes</th><td class="fill"><b>27%</b><i style="--value:27%"></i></td><td class="num">11</td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">✕</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td></tr>
     </tbody>
   </table>
   </div>
